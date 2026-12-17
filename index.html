@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html>
-<head><title>Service Booking</title><style>table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}</style></head>
+<head><title>Service Booking Website</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6fb;text-align:center}
+header{background:#0b4db8;color:white;padding:25px}
+nav{background:#08337a;padding:12px}
+nav a{color:white;margin:0 15px;text-decoration:none}
+.btn{background:#0b4db8;color:white;padding:10px 20px;border:none;border-radius:5px}
+.card{background:white;width:260px;margin:15px auto;padding:20px;border-radius:10px;box-shadow:0 2px 8px #ccc}
+footer{background:#0b4db8;color:white;padding:15px;margin-top:20px}
+</style></head>
 <body>
-<h1>Services</h1>
-<div id="list">Loading...</div>
-<script>
-fetch('service.csv')
-.then(r=>r.text())
-.then(csv=>{
-  const rows = csv.trim().split('\n').map(r=>r.split(','));
-  let html = '<table><tr>' + rows[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
-  html += rows.slice(1).map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
-  html += '</table>';
-  document.getElementById('list').innerHTML = html;
-})
-.catch(e=>document.getElementById('list').innerText='Error: '+e);
-</script>
-</body>
-</html>
+<header><h1>Service Booking Website</h1><p>Book Your Services Easily</p></header>
+<nav><a href="#">Home</a><a href="#">Services</a><a href="#">Contact</a></nav>
+<h2>Welcome to Our Service Booking Website</h2>
+<p>Find and book the best services in one place.</p>
+<button class="btn">Book Now</button>
+<h2>Our Services</h2>
+<div class="card"><h3>Electrician</h3><p>Electrical repair and maintenance.</p><button class="btn">Book Now</button></div>
+<div class="card"><h3>Plumber</h3><p>Water pipe and tap repair services.</p><button class="btn">Book Now</button></div>
+<div class="card"><h3>Cleaning</h3><p>Home and office cleaning services.</p><button class="btn">Book Now</button></div>
+<div class="card"><h3>AC Service</h3><p>AC repair and maintenance services.</p><button class="btn">Book Now</button></div>
+<h2>Contact Us</h2><p>Email: servicebooking@gmail.com</p>
+<footer>© 2026 Service Booking Website</footer>
+</body></html>
