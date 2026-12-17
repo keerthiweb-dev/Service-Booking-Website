@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Service Booking</title><style>table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}</style></head>
+<body>
+<h1>Services</h1>
+<div id="list">Loading...</div>
+<script>
+fetch('service.csv')
+.then(r=>r.text())
+.then(csv=>{
+  const rows = csv.trim().split('\n').map(r=>r.split(','));
+  let html = '<table><tr>' + rows[0].map(h=>`<th>${h}</th>`).join('') + '</tr>';
+  html += rows.slice(1).map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+  html += '</table>';
+  document.getElementById('list').innerHTML = html;
+})
+.catch(e=>document.getElementById('list').innerText='Error: '+e);
+</script>
+</body>
+</html>
