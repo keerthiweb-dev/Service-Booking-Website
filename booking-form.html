@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head><title>Service Booking Form</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;padding:20px}
+form{background:white;max-width:480px;margin:auto;padding:25px;border-radius:12px}
+input,select{width:100%;padding:10px;margin:6px 0 2px;border:1px solid #ccc;border-radius:8px}
+.error{color:red;font-size:13px;min-height:16px}
+button{background:#2563eb;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-size:16px;margin-top:10px}
+#success{display:none;background:#dcfce7;padding:15px;border-radius:8px;margin-top:15px}
+</style>
+</head>
+<body>
+<form id="bookingForm" novalidate>
+<h2>Book a Service</h2>
+<label>Full Name *</label>
+<input id="name" placeholder="e.g. Keerthika">
+<div class="error" id="nameErr"></div>
+<label>Phone Number *</label>
+<input id="phone" placeholder="10 digit number">
+<div class="error" id="phoneErr"></div>
+<label>Email *</label>
+<input id="email" placeholder="you@example.com">
+<div class="error" id="emailErr"></div>
+<label>Select Service *</label>
+<select id="service">
+<option value="">-- Choose a service --</option>
+<option value="SERVICE-0001">Sample A - 84 min - Rs306 - 11:00</option>
+<option value="SERVICE-0002">Sample B - 16 min - Rs374 - 11:00</option>
+<option value="SERVICE-0003">Sample C - 85 min - Rs24 - 09:00</option>
+</select>
+<div class="error" id="serviceErr"></div>
+<label>Preferred Date *</label>
+<input type="date" id="date">
+<div class="error" id="dateErr"></div>
+<label>Time Slot *</label>
+<select id="slot">
+<option value="">-- Choose slot --</option>
+<option>09:00</option><option>11:00</option><option>15:30</option>
+</select>
+<div class="error" id="slotErr"></div>
+<button type="submit">Confirm Booking</button>
+<div id="success"></div>
+</form>
+<script>
+document.getElementById('bookingForm').addEventListener('submit,function(e){
+e.preventDefault();let ok=true;
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const email=document.getElementById('email').value.trim();
+const service=document.getElementById('service').value;
+const date=document.getElementById('date').value;
+const slot=document.getElementById('slot').value;
+document.getElementById('nameErr').innerText=name?'':'Please enter your full name';if(!name)ok=false;
+document.getElementById('phoneErr').innerText=/^[0-9]{10}$/.test(phone)?'':'Phone must be exactly 10 digits';if(!/^[0-9]{10}$/.test(phone))ok=false;
+document.getElementById('emailErr').innerText=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'':'Enter a valid email';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))ok=false;
+document.getElementById('serviceErr').innerText=service?'':'Please select a service';if(!service)ok=false;
+document.getElementById('dateErr').innerText=date?'':'Please select a date';if(!date)ok=false;
+document.getElementById('slotErr').innerText=slot?'':'Please select a time slot';if(!slot)ok=false;
+const s=document.getElementById('success');
+if(ok){s.style.display='block';s.innerHTML='<b>Booking Successful!</b><br>Name: '+name+'<br>Phone: '+phone+'<br>Service: '+service+'<br>Date: '+date+'<br>Slot: '+slot;}
+else{s.style.display='none';}
+});
+</script>
+</body>
+</html>
